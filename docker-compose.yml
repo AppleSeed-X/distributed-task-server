@@ -12,8 +12,6 @@ services:
     entrypoint: uvicorn main:app --host 0.0.0.0 --port 8080 
 
   worker:
-    environment: 
-      - MODEL_PATH=""
     image: task_server:latest
     entrypoint: celery -A task_queue.worker worker -l info -c 2 --uid=nobody --gid=nogroup
 
